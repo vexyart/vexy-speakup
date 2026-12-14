@@ -313,7 +313,9 @@ def test_video_can_explicitly_export_audio_only(source):
     assert abs(sf.info(output).duration - 2) < 0.1
 
 
-def test_master_when_plugin_has_latency_then_aligned_across_blocks(tmp_path, monkeypatch):
+def test_master_when_plugin_has_latency_then_aligned_across_blocks(
+    tmp_path, monkeypatch
+):
     """Streaming blocks must neither delay audio nor insert silence at block edges."""
     from pedalboard_native._internal import AddLatency
 

@@ -17,8 +17,14 @@ import numpy as np
 import soundfile as sf
 
 # Pinned Hugging Face repositories: (repo, revision).
-NEMOTRON = ("mlx-community/Nemotron-3-Diarization-8bit", "dd8b8ce3d69a80540a7e50150e2beed1c34fee37")
-SORTFORMER = ("mlx-community/diar_streaming_sortformer_4spk-v2.1-fp16", "e23e6404bd9859e93edbf94a740eb1c7fc58f12e")
+NEMOTRON = (
+    "mlx-community/Nemotron-3-Diarization-8bit",
+    "dd8b8ce3d69a80540a7e50150e2beed1c34fee37",
+)
+SORTFORMER = (
+    "mlx-community/diar_streaming_sortformer_4spk-v2.1-fp16",
+    "e23e6404bd9859e93edbf94a740eb1c7fc58f12e",
+)
 # Same model.safetensors (sha256 fca0af2f...) as the DF3 CoreML package used before 1.1.
 DEEPFILTER = ("iky1e/DeepFilterNet3-MLX", "2439328cfebafb28099d9feff6890e29dbae2241")
 WEIGHTS = ["*.json", "*.safetensors"]
@@ -57,7 +63,18 @@ def receipt(pinned: tuple[str, str], folder: Path) -> dict:
 def mono16k(audio: Path, folder: Path) -> Path:
     converted = folder / "input-16k.wav"
     subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(audio), "-ar", "16000", "-ac", "1", str(converted)],
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-i",
+            str(audio),
+            "-ar",
+            "16000",
+            "-ac",
+            "1",
+            str(converted),
+        ],
         check=True,
     )
     return converted
@@ -95,7 +112,11 @@ def diarize(audio: str, output: str, backend: str = "mlx") -> None:
         segments = []
         for result in results:
             segments.extend(
-                {"start": float(s.start), "end": float(s.end), "speaker": int(s.speaker)}
+                {
+                    "start": float(s.start),
+                    "end": float(s.end),
+                    "speaker": int(s.speaker),
+                }
                 for s in result.segments
             )
         mx.synchronize()
@@ -153,7 +174,9 @@ def deepfilter(source: str, output: str, receipt_path: str) -> None:
     model = DeepFilterNetModel.from_pretrained(str(folder), subfolder=None)
     audio, rate = sf.read(source, dtype="float32", always_2d=True)
     if rate != model.config.sample_rate:
-        raise ValueError(f"DeepFilterNet needs {model.config.sample_rate} Hz, got {rate}")
+        raise ValueError(
+            f"DeepFilterNet needs {model.config.sample_rate} Hz, got {rate}"
+        )
     mono = audio.mean(axis=1)
     enhanced = model.enhance_array_streaming(mono)[: mono.size]
     enhanced = np.pad(enhanced, (0, mono.size - enhanced.size))

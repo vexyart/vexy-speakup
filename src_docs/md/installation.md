@@ -19,42 +19,42 @@ tags: [Installation]
 
 1. Install the package as a uv tool:
 
-    ```bash
-    uv tool install vexy-speakup
-    ```
+   ```bash
+   uv tool install vexy-speakup
+   ```
 
-    To install from a source checkout instead, run this in the repository folder:
+   To install from a source checkout instead, run this in the repository folder:
 
-    ```bash
-    uv tool install .
-    ```
+   ```bash
+   uv tool install .
+   ```
 
-2. Check that the command is available:
+1. Check that the command is available:
 
-    ```bash
-    vexy-speakup version
-    ```
+   ```bash
+   vexy-speakup version
+   ```
 
-    The command prints the installed package version.
+   The command prints the installed package version.
 
-3. Check that FFmpeg is available:
+1. Check that FFmpeg is available:
 
-    ```bash
-    ffmpeg -version
-    ffprobe -version
-    ```
+   ```bash
+   ffmpeg -version
+   ffprobe -version
+   ```
 
 ## Python dependencies
 
 The package installs these libraries:
 
-| Library | Used for |
-| --- | --- |
-| `fire` | the command-line interface |
-| `numpy` | sample buffers, gains and fades |
+| Library              | Used for                                        |
+| -------------------- | ----------------------------------------------- |
+| `fire`               | the command-line interface                      |
+| `numpy`              | sample buffers, gains and fades                 |
 | `pedalboard==0.9.26` | hosting VST3 plugins, with latency compensation |
-| `soundfile` | streaming float and RF64 WAV files |
-| `pyloudnorm` | BS.1770 loudness of speakers and fragments |
+| `soundfile`          | streaming float and RF64 WAV files              |
+| `pyloudnorm`         | BS.1770 loudness of speakers and fragments      |
 
 Pedalboard is pinned to 0.9.26 because plugin rendering was verified with that
 exact wheel.

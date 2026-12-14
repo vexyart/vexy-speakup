@@ -3,13 +3,13 @@
 This page follows one recording through `vexy-speakup run`. The example is a
 60-second video, `call.mp4`, with two speakers, `A` and `B`:
 
-| Time (s) | Who speaks |
-| --- | --- |
-| 0.0 – 2.0 | nobody |
-| 2.0 – 40.0 | `A` |
+| Time (s)    | Who speaks  |
+| ----------- | ----------- |
+| 0.0 – 2.0   | nobody      |
+| 2.0 – 40.0  | `A`         |
 | 38.0 – 40.0 | `A` and `B` |
-| 40.0 – 58.0 | `B` |
-| 58.0 – 60.0 | nobody |
+| 40.0 – 58.0 | `B`         |
+| 58.0 – 60.0 | nobody      |
 
 ## 1. Decode
 
@@ -42,14 +42,14 @@ the speakers active in it, and neighbouring pieces with the same speakers are
 merged. Pieces longer than `--max_chunk` seconds (default 30) are split. For the
 example, this gives:
 
-| Interval (s) | Speakers | Owner |
-| --- | --- | --- |
-| 0 – 2 | none | `_background` |
-| 2 – 32 | `A` | `A` |
-| 32 – 38 | `A` | `A` |
-| 38 – 40 | `A`, `B` | `_overlap` |
-| 40 – 58 | `B` | `B` |
-| 58 – 60 | none | `_background` |
+| Interval (s) | Speakers | Owner         |
+| ------------ | -------- | ------------- |
+| 0 – 2        | none     | `_background` |
+| 2 – 32       | `A`      | `A`           |
+| 32 – 38      | `A`      | `A`           |
+| 38 – 40      | `A`, `B` | `_overlap`    |
+| 40 – 58      | `B`      | `B`           |
+| 58 – 60      | none     | `_background` |
 
 The `A` interval from 2 to 38 seconds is longer than 30 seconds, so it is split
 at 32. Every sample belongs to exactly one interval, so nothing is processed
@@ -70,9 +70,9 @@ mode (`--diarizer=none`) explicitly uses one uniform chain over the full signal.
 For each fragment, the worker:
 
 1. resets the plugin state,
-2. adds two seconds of silence so plugin buffers drain,
-3. renders the fragment in stereo, with plugin latency compensated by Pedalboard,
-4. crops the result to the original length and saves it as `NNNNNN-render.wav`.
+1. adds two seconds of silence so plugin buffers drain,
+1. renders the fragment in stereo, with plugin latency compensated by Pedalboard,
+1. crops the result to the original length and saves it as `NNNNNN-render.wav`.
 
 A render fails if it returns the wrong shape or non-finite samples, or if a
 non-silent input comes back silent. A silent output usually means an unlicensed
@@ -90,9 +90,9 @@ shorter than 400 ms are padded with silence for the measurement only.
    weighted by fragment length, sets a gain that brings that speaker to two LU
    below `--target_lufs`. Short turns therefore do not dominate. The baseline
    gain is limited to ±12 dB.
-2. **Fragment correction.** Each fragment may then differ from its speaker's
+1. **Fragment correction.** Each fragment may then differ from its speaker's
    baseline by at most 3 dB, and the total gain is limited to ±12 dB.
-3. **Silence.** A fragment whose RMS level is below 10⁻⁶ gets no gain, so room
+1. **Silence.** A fragment whose RMS level is below 10⁻⁶ gets no gain, so room
    tone and silence are never amplified.
 
 The gains are saved in `speaker-gains.json` and per fragment in
@@ -112,9 +112,9 @@ samples from the input, the run stops.
 
 1. The assembled audio gets a two-pass EBU R128 `loudnorm` to `--target_lufs`
    and `--true_peak` (`premaster.wav`).
-2. The master chain processes the whole file in 10-second blocks without
+1. The master chain processes the whole file in 10-second blocks without
    resetting between blocks, then drains the plugin tail (`master-vst.wav`).
-3. A second two-pass `loudnorm` sets the final loudness and true peak
+1. A second two-pass `loudnorm` sets the final loudness and true peak
    (`master.wav`).
 
 A silent file skips `loudnorm`, because its loudness is undefined.

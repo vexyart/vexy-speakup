@@ -13,7 +13,9 @@ def make_job(tmp_path, index, start, end, speakers, render_value, frames):
     a, b = max(0, start - RATE // 2), min(frames, end + RATE // 2)
     render = tmp_path / f"{index}-render.wav"
     if speakers:
-        sf.write(render, np.full((b - a, 2), render_value, np.float32), RATE, subtype="FLOAT")
+        sf.write(
+            render, np.full((b - a, 2), render_value, np.float32), RATE, subtype="FLOAT"
+        )
     return {
         "index": index,
         "speakers": speakers,
@@ -44,7 +46,10 @@ def test_assemble_when_two_speakers_adjacent_then_blend_without_original(
     assert len(out) == frames, "Timeline length preserved"
     assert junction.min() >= 0.2 - 1e-6, "Never dips toward the silent original"
     assert np.all(np.diff(junction) >= -1e-7), "Monotonic A to B crossfade"
-    assert abs(out[RATE - half - 1, 0] - 0.2) < 1e-6 and abs(out[RATE + half, 0] - 0.6) < 1e-6
+    assert (
+        abs(out[RATE - half - 1, 0] - 0.2) < 1e-6
+        and abs(out[RATE + half, 0] - 0.6) < 1e-6
+    )
     assert abs(out[0, 0] - 0.2) < 1e-6 and abs(out[-1, 0] - 0.6) < 1e-6, "No edge fades"
 
 

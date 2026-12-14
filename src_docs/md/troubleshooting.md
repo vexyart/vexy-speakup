@@ -55,12 +55,12 @@ fails, read its log in the run folder: `diarization.log`, `metrics.log` or
 
 ## Errors about turns
 
-| Message | Fix |
-| --- | --- |
+| Message                                       | Fix                                                              |
+| --------------------------------------------- | ---------------------------------------------------------------- |
 | `Diarization requires a turns/segments array` | the JSON must be a list, or an object with `turns` or `segments` |
-| `Turn timestamps must be finite numbers` | `start` and `end` must be numbers, not strings or booleans |
-| `Turn outside audio duration` | each turn needs `0 <= start < end`, ending within the audio |
-| `Speaker must be a safe nonempty identifier` | use only letters, digits, `_` and `-` in speaker IDs |
+| `Turn timestamps must be finite numbers`      | `start` and `end` must be numbers, not strings or booleans       |
+| `Turn outside audio duration`                 | each turn needs `0 <= start < end`, ending within the audio      |
+| `Speaker must be a safe nonempty identifier`  | use only letters, digits, `_` and `-` in speaker IDs             |
 
 ## `Unknown parameter ... use inspect`
 

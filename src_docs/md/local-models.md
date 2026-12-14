@@ -16,8 +16,7 @@ The extra installs `mlx-audio==0.5.7`, `huggingface-hub`, `onnxruntime`,
 feature stops with `ModuleNotFoundError` naming this command; evaluation records
 the error per window instead of failing the run.
 
-Each model step runs as a child process, `python -m vexy_speakup.model_worker
-diarize|score|deepfilter`, so cancellation and `--timeout` still kill it. Its log
+Each model step runs as a child process, `python -m vexy_speakup.model_worker diarize|score|deepfilter`, so cancellation and `--timeout` still kill it. Its log
 is written to the run folder: `diarization.log`, `metrics.log` or
 `deepfilter.log`.
 
@@ -28,12 +27,12 @@ All weights download on first use into the standard Hugging Face cache
 by commit. The first use needs network access; afterwards runs work with
 `HF_HUB_OFFLINE=1`.
 
-| Feature | Hugging Face repository @ revision |
-| --- | --- |
-| `mlx` diarizer (default) | `mlx-community/Nemotron-3-Diarization-8bit` @ `dd8b8ce3d69a80540a7e50150e2beed1c34fee37` |
-| `sortformer` diarizer | `mlx-community/diar_streaming_sortformer_4spk-v2.1-fp16` @ `e23e6404bd9859e93edbf94a740eb1c7fc58f12e` |
-| `--ai=deepfilter` | `iky1e/DeepFilterNet3-MLX` @ `2439328cfebafb28099d9feff6890e29dbae2241` |
-| evaluation (DNSMOS, UTMOS) | `TigreGotico/*-onnx`, revisions pinned by `speechonnxmetrics` |
+| Feature                    | Hugging Face repository @ revision                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `mlx` diarizer (default)   | `mlx-community/Nemotron-3-Diarization-8bit` @ `dd8b8ce3d69a80540a7e50150e2beed1c34fee37`              |
+| `sortformer` diarizer      | `mlx-community/diar_streaming_sortformer_4spk-v2.1-fp16` @ `e23e6404bd9859e93edbf94a740eb1c7fc58f12e` |
+| `--ai=deepfilter`          | `iky1e/DeepFilterNet3-MLX` @ `2439328cfebafb28099d9feff6890e29dbae2241`                               |
+| evaluation (DNSMOS, UTMOS) | `TigreGotico/*-onnx`, revisions pinned by `speechonnxmetrics`                                         |
 
 ## Diarization
 

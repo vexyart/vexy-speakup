@@ -61,7 +61,9 @@ class Job(JobModel):
     files: list[InputFile] = Field(min_length=1)
     variants: list[Variant] = Field(min_length=1)
     processing: Processing
-    status: Literal["scheduled", "running", "complete", "failed", "cancelled"] = "scheduled"
+    status: Literal["scheduled", "running", "complete", "failed", "cancelled"] = (
+        "scheduled"
+    )
     tasks: list[Task]
 
     @model_validator(mode="after")

@@ -188,7 +188,9 @@ def assemble(audio: Path, jobs: list[dict], work: Path, target: float) -> Path:
             n = job["end_frame"] - job["start_frame"]
             job["_gain"] = 0.0
             if job["speakers"]:
-                job["_render"], _ = sf.read(job["output"], dtype="float32", always_2d=True)
+                job["_render"], _ = sf.read(
+                    job["output"], dtype="float32", always_2d=True
+                )
                 crop = job["_render"][job["crop_start"] : job["crop_start"] + n]
                 if len(crop) != n:
                     raise ValueError(f"Render shorter than fragment {job['index']}")

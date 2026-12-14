@@ -1,4 +1,5 @@
 <!-- this_file: CHANGELOG.md -->
+
 # Changelog
 
 ## Unreleased
@@ -54,6 +55,7 @@
   anywhere a profile name is (`--profile_name=auto-clean`, candidates, GUI).
 
 ## 1.0.2
+
 - GUI: choose which chains to compare (configured candidates plus built-in
   profiles); chains whose plugins are neither installed nor bundled are greyed
   out with the missing names (`/api/chains`, `profiles.chain_options`).
@@ -73,7 +75,7 @@
   longer clobber each other.
 - Vocal Gate for Windows is the vendor's Inno Setup installer (stored in LFS
   unmodified). On Windows, `assets fetch` or first use runs it silently; it asks
-  for administrator rights (UAC), installs into Common Files\VST3 plus the VC++
+  for administrator rights (UAC), installs into Common Files\\VST3 plus the VC++
   runtime, and logs next to the assets. One install runs at a time.
 - `run` and batch rendering no longer force `HF_HUB_OFFLINE=1`, so first-use
   weight downloads work; cached pinned weights load without network.

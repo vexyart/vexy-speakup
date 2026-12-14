@@ -45,14 +45,14 @@ You choose chains with a built-in profile (`--profile_name`) or a JSON file
 
 ## Built-in profiles
 
-| Profile | Speech chain | Master chain |
-| --- | --- | --- |
+| Profile                        | Speech chain                                                                    | Master chain       |
+| ------------------------------ | ------------------------------------------------------------------------------- | ------------------ |
 | `auto-gate-stageone` (default) | VoiceGate2, dxRevive Pro 35%, mono fold, StageOne 2 (Mono Spread 100, Depth 10) | Ozone 12 Maximizer |
-| `dx35` | dxRevive Pro, mix 35% | Ozone 12 Maximizer |
-| `dx65` | dxRevive Pro, mix 65% | Ozone 12 Maximizer |
-| `rx6-dx35` | RX 12 Voice De-noise at 6 dB, then dxRevive Pro at 35% | Ozone 12 Maximizer |
-| `rx6` | RX 12 Voice De-noise at 6 dB | Ozone 12 Maximizer |
-| `bypass` | none | none |
+| `dx35`                         | dxRevive Pro, mix 35%                                                           | Ozone 12 Maximizer |
+| `dx65`                         | dxRevive Pro, mix 65%                                                           | Ozone 12 Maximizer |
+| `rx6-dx35`                     | RX 12 Voice De-noise at 6 dB, then dxRevive Pro at 35%                          | Ozone 12 Maximizer |
+| `rx6`                          | RX 12 Voice De-noise at 6 dB                                                    | Ozone 12 Maximizer |
+| `bypass`                       | none                                                                            | none               |
 
 `auto-gate-stageone` with the default +3 dB shelf won a listening comparison on
 dual-mono speech; it needs Accentize VoiceGate2 and dxRevive Pro, Leapwing
@@ -62,11 +62,11 @@ makes it a useful reference when you compare attempts.
 
 The profiles set these plugin parameters:
 
-| Plugin bundle | Parameters |
-| --- | --- |
-| `Accentize-dxRevivePro.vst3` | `mix` = 35.0 or 65.0, `bypass` = false |
-| `RX 12 Voice De-noise.vst3` | `reduction` = 6.0, `adaptive_mode` = true, `global_bypass` = false |
-| `Ozone 12 Maximizer.vst3` | `max_output_level` = -2.0, `max_input_gain_db` = 0.0, `max_upward_compression_amt_db` = 0.0, `max_soft_clip_on_off` = false, `global_bypass` = false |
+| Plugin bundle                | Parameters                                                                                                                                           |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Accentize-dxRevivePro.vst3` | `mix` = 35.0 or 65.0, `bypass` = false                                                                                                               |
+| `RX 12 Voice De-noise.vst3`  | `reduction` = 6.0, `adaptive_mode` = true, `global_bypass` = false                                                                                   |
+| `Ozone 12 Maximizer.vst3`    | `max_output_level` = -2.0, `max_input_gain_db` = 0.0, `max_upward_compression_amt_db` = 0.0, `max_soft_clip_on_off` = false, `global_bypass` = false |
 
 The bundles are loaded from `/Library/Audio/Plug-Ins/VST3`, or from
 `VEXY_SPEAKUP_PLUGIN_ROOT` if it is set. The parameter names were verified
@@ -77,22 +77,22 @@ name its controls differently.
 
 A chain file is a JSON object with three keys:
 
-| Key | Type | Meaning |
-| --- | --- | --- |
-| `speech` | array of plugin entries | default chain for every speaker |
-| `speakers` | object, optional | chains for individual speaker IDs; each replaces `speech` for that speaker |
-| `master` | array of plugin entries | continuous chain after assembly |
+| Key        | Type                    | Meaning                                                                    |
+| ---------- | ----------------------- | -------------------------------------------------------------------------- |
+| `speech`   | array of plugin entries | default chain for every speaker                                            |
+| `speakers` | object, optional        | chains for individual speaker IDs; each replaces `speech` for that speaker |
+| `master`   | array of plugin entries | continuous chain after assembly                                            |
 
 `speech` and `master` are required. Either may be an empty array.
 
 Each plugin entry accepts:
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `path` | yes | path to the `.vst3` bundle; `~` is expanded |
-| `parameters` | no | object of parameter names and values |
-| `plugin_name` | no | which plugin to load from a bundle that contains several |
-| `preset` | no | path to a `.vstpreset` file loaded before `parameters` are applied |
+| Field         | Required | Meaning                                                            |
+| ------------- | -------- | ------------------------------------------------------------------ |
+| `path`        | yes      | path to the `.vst3` bundle; `~` is expanded                        |
+| `parameters`  | no       | object of parameter names and values                               |
+| `plugin_name` | no       | which plugin to load from a bundle that contains several           |
+| `preset`      | no       | path to a `.vstpreset` file loaded before `parameters` are applied |
 
 Every parameter name is checked against the loaded plugin. An unknown name stops
 the run with an error that suggests `inspect`. Every plugin must be an effect.
@@ -143,28 +143,28 @@ the shared `speech` chain, because they belong to no single speaker.
 
 1. List the installed bundles:
 
-    ```bash
-    vexy-speakup inventory --output_path=inventory.json
-    ```
+   ```bash
+   vexy-speakup inventory --output_path=inventory.json
+   ```
 
-2. Print the controls of the plugin you want to use:
+1. Print the controls of the plugin you want to use:
 
-    ```bash
-    vexy-speakup inspect "/Library/Audio/Plug-Ins/VST3/RX 12 Mouth De-click.vst3"
-    ```
+   ```bash
+   vexy-speakup inspect "/Library/Audio/Plug-Ins/VST3/RX 12 Mouth De-click.vst3"
+   ```
 
-    The `parameters` object shows each control's current value, and `ranges`
-    shows its range.
+   The `parameters` object shows each control's current value, and `ranges`
+   shows its range.
 
-3. Copy `examples/custom-chain.example.json` to `custom-chain.json` and edit the
+1. Copy `examples/custom-chain.example.json` to `custom-chain.json` and edit the
    paths and parameter names to match the `inspect` output.
 
-4. Test the chain on an audio excerpt:
+1. Test the chain on an audio excerpt:
 
-    ```bash
-    vexy-speakup run meeting.m4a --config_path=custom-chain.json \
-      --start=120 --duration=45
-    ```
+   ```bash
+   vexy-speakup run meeting.m4a --config_path=custom-chain.json \
+     --start=120 --duration=45
+   ```
 
-5. Open the run folder and check `speakers/<ID>/vst-receipt.json`. It records the
+1. Open the run folder and check `speakers/<ID>/vst-receipt.json`. It records the
    parameter values each plugin actually used.

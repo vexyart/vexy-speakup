@@ -68,7 +68,9 @@ def test_mono_fold_when_channels_nearly_identical_then_exact_mono_between_stages
     out = render_chunk(board, near, rate)
     assert out.shape == near.shape and np.array_equal(out[:, 0], out[:, 1]), "Exact L=R"
     assert [r["path"] for r in receipt] == [
-        "builtin:high-shelf", "builtin:mono-fold", "builtin:high-shelf"
+        "builtin:high-shelf",
+        "builtin:mono-fold",
+        "builtin:high-shelf",
     ]
     assert [getattr(p, "reported_latency_samples", 0) for p in board] == [0, 0, 0]
 

@@ -41,8 +41,17 @@ def served(monkeypatch, tmp_path):
     monkeypatch.setattr(
         assets,
         "manifest",
-        lambda: {"plugins": [{"id": "free", "name": "Free", "version": "1",
-                              "license": "GPL-3.0", "files": {"macos": [entry]}}]},
+        lambda: {
+            "plugins": [
+                {
+                    "id": "free",
+                    "name": "Free",
+                    "version": "1",
+                    "license": "GPL-3.0",
+                    "files": {"macos": [entry]},
+                }
+            ]
+        },
     )
     return entry, calls
 
@@ -133,7 +142,9 @@ def installer(monkeypatch, tmp_path):
 
     monkeypatch.setenv(assets.ASSETS_ENV, str(tmp_path / "data"))
     monkeypatch.setenv("CommonProgramW6432", str(common))
-    monkeypatch.setattr(assets.urllib.request, "urlopen", lambda u, timeout: io.BytesIO(data))
+    monkeypatch.setattr(
+        assets.urllib.request, "urlopen", lambda u, timeout: io.BytesIO(data)
+    )
     monkeypatch.setattr(assets.subprocess, "run", run)
     return entry, runs, common / "VST3" / "Gate.vst3"
 
@@ -147,10 +158,13 @@ def test_install_when_installer_then_runs_silently_once(installer):
     assert assets.location(entry) == target
 
 
-def test_install_when_installer_fails_then_error_and_lock_released(installer, monkeypatch):
+def test_install_when_installer_fails_then_error_and_lock_released(
+    installer, monkeypatch
+):
     entry, _, target = installer
     monkeypatch.setattr(
-        assets.subprocess, "run",
+        assets.subprocess,
+        "run",
         lambda args, timeout, check: assets.subprocess.CompletedProcess(args, 1),
     )
     with pytest.raises(RuntimeError, match="UAC"):

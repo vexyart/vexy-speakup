@@ -1,4 +1,5 @@
 <!-- this_file: AGENTS.md -->
+
 # Documentation
 
 Edit pages in `src_docs/md/` and theme settings in `src_docs/mkdocs.yml`.

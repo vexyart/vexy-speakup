@@ -1,29 +1,29 @@
 <!-- this_file: src_docs/md/processing-details.md -->
-# Processing details and limits
 
+# Processing details and limits
 
 1. FFmpeg extracts stereo float PCM at 48 kHz. A delayed video audio start
    becomes leading silence. Diarization receives the original signal; optional
    AI restoration happens afterwards.
-2. The diarizer processes the complete audio with its own bounded context, so
+1. The diarizer processes the complete audio with its own bounded context, so
    speaker IDs are not restarted for each fragment.
-3. The timeline is partitioned into disjoint speech, overlap and background
+1. The timeline is partitioned into disjoint speech, overlap and background
    intervals of at most 30 seconds (`--max_chunk`). Each speech fragment
    carries half a second of context at each edge.
-4. Isolated plugin workers (`python -m vexy_speakup _render`) process chunk
+1. Isolated plugin workers (`python -m vexy_speakup _render`) process chunk
    shards concurrently, up to `--workers` (default 4), and reset the chain
    between fragments. Speaker overrides apply to every shard. Stereo is retained. Two
    seconds of padding drain plugin buffering; Pedalboard compensates reported
    plugin latency.
-5. A duration-weighted median calibrates each speaker. Turn adjustments stay
+1. A duration-weighted median calibrates each speaker. Turn adjustments stay
    within 3 dB of that baseline, and total gain within ±12 dB. Silence is never
    amplified. Adjacent fragments crossfade into each other over 40 ms.
-6. Timeline assembly writes every sample exactly once. Background gaps remain.
+1. Timeline assembly writes every sample exactly once. Background gaps remain.
    Overlap is processed once as a mixed fragment under `speakers/_overlap`.
-7. Two-pass R128 levelling precedes continuous mastering; a measured pass then
+1. Two-pass R128 levelling precedes continuous mastering; a measured pass then
    sets final loudness and true peak. Export checks the encoded true peak and
    attenuates and re-encodes if lossy encoding overshoots.
-8. For video, FFmpeg copies the original video packets and replaces the audio.
+1. For video, FFmpeg copies the original video packets and replaces the audio.
 
 `speakers/<ID>/*.wav` are levelled timeline fragments; `*-context.wav` and
 `*-render.wav` keep their processing context. `*-mastered.wav` are 24-bit cuts
@@ -49,4 +49,3 @@ anonymous until you label them.
 
 Recordings, turn files and run folders are your private data. They are excluded
 from the source and wheel allowlists, and nothing is uploaded.
-

@@ -52,8 +52,13 @@ def available() -> list[dict]:
     """Manifest entries for this platform, flattened to one row per bundle."""
     key = platform_key()
     return [
-        {**entry, "id": plugin["id"], "name": plugin["name"],
-         "version": plugin["version"], "license": plugin["license"]}
+        {
+            **entry,
+            "id": plugin["id"],
+            "name": plugin["name"],
+            "version": plugin["version"],
+            "license": plugin["license"],
+        }
         for plugin in manifest()["plugins"]
         for entry in plugin["files"].get(key or "", [])
     ]
@@ -200,8 +205,13 @@ def location(entry: dict) -> Path:
 def listing() -> list[dict]:
     """Bundled free plugins for this platform and whether each is installed."""
     return [
-        {"bundle": e["bundle"], "plugin": e["name"], "version": e["version"],
-         "license": e["license"], "installed": location(e).exists(),
-         "method": "installer (admin)" if "installer" in e else "download"}
+        {
+            "bundle": e["bundle"],
+            "plugin": e["name"],
+            "version": e["version"],
+            "license": e["license"],
+            "installed": location(e).exists(),
+            "method": "installer (admin)" if "installer" in e else "download",
+        }
         for e in available()
     ]

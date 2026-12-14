@@ -1,4 +1,5 @@
 <!-- this_file: issues/101-research.md -->
+
 # Issue 101: plugin research and catalog evidence
 
 Checked 2026-10-13. Structured findings are stored in Pluginary at

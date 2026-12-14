@@ -26,9 +26,7 @@ def add_settings(app, session):
             "path": str(config_file()),
             "overrides": {
                 key: os.environ.get(env, "")
-                for key, env in (
-                    ("plugin_root", "VEXY_SPEAKUP_PLUGIN_ROOT"),
-                )
+                for key, env in (("plugin_root", "VEXY_SPEAKUP_PLUGIN_ROOT"),)
             },
         }
 

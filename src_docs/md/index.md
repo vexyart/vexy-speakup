@@ -16,18 +16,18 @@ every intermediate file in a new run folder under `meeting/`.
 ## What happens to a recording
 
 1. FFmpeg decodes the first audio stream to 48 kHz stereo 32-bit float WAV.
-2. A local diarizer labels who speaks when. You can also supply your own speaker
+1. A local diarizer labels who speaks when. You can also supply your own speaker
    turns as JSON.
-3. The timeline is split into disjoint intervals: one speaker, several speakers
+1. The timeline is split into disjoint intervals: one speaker, several speakers
    at once (overlap), or nobody (background).
-4. Each speaker's fragments go through that speaker's VST3 chain in an isolated
+1. Each speaker's fragments go through that speaker's VST3 chain in an isolated
    worker process.
-5. Each speaker gets a loudness baseline, and each fragment is corrected within
+1. Each speaker gets a loudness baseline, and each fragment is corrected within
    3 dB of it.
-6. The fragments are written back onto the original timeline, sample for sample.
-7. The whole recording is levelled to EBU R128, sent through the master chain,
+1. The fragments are written back onto the original timeline, sample for sample.
+1. The whole recording is levelled to EBU R128, sent through the master chain,
    and levelled again to the target loudness and true peak.
-8. The result is encoded and checked for true peak. For video, the new audio is
+1. The result is encoded and checked for true peak. For video, the new audio is
    remuxed with the original video.
 
 [How processing works](processing.md) follows a single recording through these
@@ -48,14 +48,14 @@ uploaded anywhere.
 
 ## Where to go next
 
-| Page | Read it when you want to |
-| --- | --- |
-| [Installation](installation.md) | install the tool and check prerequisites |
-| [Quickstart](quickstart.md) | process a first recording |
-| [Command reference](cli.md) | look up every command and flag |
-| [Profiles and custom chains](configuration.md) | choose or write plugin chains |
-| [How processing works](processing.md) | understand levels, overlap and timing |
-| [Run folders and reports](outputs.md) | find and read the files a run leaves behind |
-| [Local models](local-models.md) | set up diarization, DeepFilterNet and scoring |
-| [Troubleshooting](troubleshooting.md) | fix a failed run |
-| [Development](development.md) | test, build and release the package |
+| Page                                           | Read it when you want to                      |
+| ---------------------------------------------- | --------------------------------------------- |
+| [Installation](installation.md)                | install the tool and check prerequisites      |
+| [Quickstart](quickstart.md)                    | process a first recording                     |
+| [Command reference](cli.md)                    | look up every command and flag                |
+| [Profiles and custom chains](configuration.md) | choose or write plugin chains                 |
+| [How processing works](processing.md)          | understand levels, overlap and timing         |
+| [Run folders and reports](outputs.md)          | find and read the files a run leaves behind   |
+| [Local models](local-models.md)                | set up diarization, DeepFilterNet and scoring |
+| [Troubleshooting](troubleshooting.md)          | fix a failed run                              |
+| [Development](development.md)                  | test, build and release the package           |

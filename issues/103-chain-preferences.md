@@ -18,11 +18,11 @@ Acceptable: `dx35` and `dx65`, also only at **Brighter +3 dB**.
 All four contain **Accentize dxRevive Pro**. All four end in the same master,
 Ozone 12 Maximizer (output −2 dBTP, no input gain, no upward compression, no soft clip).
 
-| Chain | Speech chain |
-|---|---|
-| `dx35` | dxRevive Pro, mix 35 % |
-| `dx65` | dxRevive Pro, mix 65 % |
-| `rx6-dx35` | RX 12 Voice De-noise (reduction 6, adaptive), then dxRevive Pro 35 % |
+| Chain       | Speech chain                                                                |
+| ----------- | --------------------------------------------------------------------------- |
+| `dx35`      | dxRevive Pro, mix 35 %                                                      |
+| `dx65`      | dxRevive Pro, mix 65 %                                                      |
+| `rx6-dx35`  | RX 12 Voice De-noise (reduction 6, adaptive), then dxRevive Pro 35 %        |
 | `auto-gate` | Accentize VoiceGate2 (sensitivity 50, reduction 15), then dxRevive Pro 35 % |
 
 The preference is for dxRevive restoration. The two favourites add a light
@@ -39,19 +39,19 @@ the shelf puts the lost top end back.
 
 Band energy of each clip, in dB relative to the 80 Hz–16 kHz total:
 
-| Clip | RMS dBFS | 2–5 kHz | 5–10 kHz | >10 kHz |
-|---|---|---|---|---|
-| original | −19.5 | −15.1 | −21.0 | −37.3 |
-| dx35, preset tone | −19.4 | −16.6 | −24.7 | −38.8 |
-| **dx35 +3** | −19.5 | **−15.0** | **−21.9** | −35.7 |
-| dx65, preset tone | −19.3 | −15.8 | −22.7 | −34.6 |
-| **dx65 +3** | −19.4 | −14.3 | −20.0 | −31.8 |
-| **rx6-dx35 +3** | −19.7 | −14.7 | −21.6 | −35.2 |
-| **auto-gate +3** | −19.5 | −14.9 | −21.6 | −35.0 |
-| rx6, preset tone | −19.5 | −15.0 | −20.8 | −37.4 |
-| clear, preset tone | −19.5 | −15.1 | −21.0 | −37.3 |
-| podcast, preset tone | −19.5 | −14.8 | −19.6 | −31.4 |
-| auto-free-denoise, preset tone | −19.1 | −14.7 | −18.6 | −30.2 |
+| Clip                           | RMS dBFS | 2–5 kHz   | 5–10 kHz  | >10 kHz |
+| ------------------------------ | -------- | --------- | --------- | ------- |
+| original                       | −19.5    | −15.1     | −21.0     | −37.3   |
+| dx35, preset tone              | −19.4    | −16.6     | −24.7     | −38.8   |
+| **dx35 +3**                    | −19.5    | **−15.0** | **−21.9** | −35.7   |
+| dx65, preset tone              | −19.3    | −15.8     | −22.7     | −34.6   |
+| **dx65 +3**                    | −19.4    | −14.3     | −20.0     | −31.8   |
+| **rx6-dx35 +3**                | −19.7    | −14.7     | −21.6     | −35.2   |
+| **auto-gate +3**               | −19.5    | −14.9     | −21.6     | −35.0   |
+| rx6, preset tone               | −19.5    | −15.0     | −20.8     | −37.4   |
+| clear, preset tone             | −19.5    | −15.1     | −21.0     | −37.3   |
+| podcast, preset tone           | −19.5    | −14.8     | −19.6     | −31.4   |
+| auto-free-denoise, preset tone | −19.1    | −14.7     | −18.6     | −30.2   |
 
 - **dxRevive Pro at 35 %** removes about 3.7 dB at 5–10 kHz. With +3 dB, the
   tonal balance is back to roughly the original's, but the voice keeps
@@ -103,9 +103,9 @@ Content-Type: text/html;charset=utf-8
 ### Recovery
 
 1. `kill 79511`
-2. Start `vexy-speakup gui` again.
-3. Use "Load listening session" with the `preview.json` path above.
-4. Tick `rx6-dx35`, `auto-gate`, `dx35` and `dx65` at Brighter +3 dB, then save the batch job.
+1. Start `vexy-speakup gui` again.
+1. Use "Load listening session" with the `preview.json` path above.
+1. Tick `rx6-dx35`, `auto-gate`, `dx35` and `dx65` at Brighter +3 dB, then save the batch job.
 
 ### Fix in the code
 
@@ -123,10 +123,10 @@ Accentize makes both dxRevive Pro and VoiceGate2, so `auto-gate`
 (VoiceGate2, then dxRevive Pro 35 %) stays as the base. Two experiments add a
 spatial plugin after it, before the Ozone master:
 
-| Chain | Added after dxRevive | Settings |
-|---|---|---|
-| `auto-gate-wider` | Polyverse Wider 2 | amount 50 %, low bypass 161 Hz |
-| `auto-gate-stageone` | Leapwing StageOne 2 | Mono Spread 100 on mid and high bands, 0 on low; Depth 0 |
+| Chain                | Added after dxRevive | Settings                                                 |
+| -------------------- | -------------------- | -------------------------------------------------------- |
+| `auto-gate-wider`    | Polyverse Wider 2    | amount 50 %, low bypass 161 Hz                           |
+| `auto-gate-stageone` | Leapwing StageOne 2  | Mono Spread 100 on mid and high bands, 0 on low; Depth 0 |
 
 ### Why these settings
 
@@ -142,12 +142,12 @@ The recording is dual-mono: left and right are identical (correlation 1.00).
 
 ### Measured on the same 10-second clip, Brighter +3 dB
 
-| Chain | Side/mid | L/R correlation | RMS dBFS | Timing vs `auto-gate` |
-|---|---|---|---|---|
-| `auto-gate` | none (mono) | 1.00 | −19.5 | — |
-| `auto-gate-wider` | −6.7 dB | 0.65 | −19.6 | 0 samples |
-| `auto-gate-stageone` | −17.0 dB | 0.96 | −19.6 | 0 samples |
-| `rx6-dx35` | none (mono) | 1.00 | −19.7 | 0 samples |
+| Chain                | Side/mid    | L/R correlation | RMS dBFS | Timing vs `auto-gate` |
+| -------------------- | ----------- | --------------- | -------- | --------------------- |
+| `auto-gate`          | none (mono) | 1.00            | −19.5    | —                     |
+| `auto-gate-wider`    | −6.7 dB     | 0.65            | −19.6    | 0 samples             |
+| `auto-gate-stageone` | −17.0 dB    | 0.96            | −19.6    | 0 samples             |
+| `rx6-dx35`           | none (mono) | 1.00            | −19.7    | 0 samples             |
 
 StageOne 2 reports 2048 samples of latency. The chain compensates for it, so
 the clips line up exactly. Loudness stays matched, so a preference will not
@@ -202,11 +202,11 @@ differ very slightly, such as dual-mono files through a lossy codec.
 
 ### Measured, Brighter +3 dB, same 10-second clip
 
-| Chain | Side/mid | L/R correlation | Mono sum vs `auto-gate` | RMS dBFS | Timing |
-|---|---|---|---|---|---|
-| `auto-gate` | none (mono) | 1.00 | — | −19.5 | — |
-| `auto-gate-stageone` (Depth 10) | −17.1 dB | 0.96 | −31.4 dB | −19.5 | 0 samples |
-| `auto-gate-wider` | −6.7 dB | 0.65 | −19.7 dB | −19.6 | 0 samples |
+| Chain                           | Side/mid    | L/R correlation | Mono sum vs `auto-gate` | RMS dBFS | Timing    |
+| ------------------------------- | ----------- | --------------- | ----------------------- | -------- | --------- |
+| `auto-gate`                     | none (mono) | 1.00            | —                       | −19.5    | —         |
+| `auto-gate-stageone` (Depth 10) | −17.1 dB    | 0.96            | −31.4 dB                | −19.5    | 0 samples |
+| `auto-gate-wider`               | −6.7 dB     | 0.65            | −19.7 dB                | −19.6    | 0 samples |
 
 The −31 dB difference in the mono sum is the Depth reflections: quiet, but
 present even in mono. Wider's own mono sum is unchanged; its −19.7 dB comes from the Ozone master

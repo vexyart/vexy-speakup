@@ -4,19 +4,19 @@
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-speakup.git
-    cd vexy-speakup
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-speakup.git
+   cd vexy-speakup
+   ```
 
-2. Run the tests. uv creates the environment with the `test` extra:
+1. Run the tests. uv creates the environment with the `test` extra:
 
-    ```bash
-    ./test.sh
-    ```
+   ```bash
+   ./test.sh
+   ```
 
-    `test.sh` runs `pytest` with coverage of `vexy_speakup`, then `ruff check` on
-    `src` and `tests`.
+   `test.sh` runs `pytest` with coverage of `vexy_speakup`, then `ruff check` on
+   `src` and `tests`.
 
 The functional tests encode real audio and video with FFmpeg, so `ffmpeg` and
 `ffprobe` must be on `PATH`. Tests that need licensed plugins or the local model
@@ -24,17 +24,17 @@ adapters cannot run without them.
 
 ## Source layout
 
-| Module | Responsibility |
-| --- | --- |
-| `cli.py` | the Fire commands, argument checks and the `run` pipeline |
-| `media.py` | FFmpeg decoding, loudness measurement, encoding and atomic publication |
-| `models.py` | diarization, DeepFilterNet and scoring through local adapters |
-| `turns.py` | turn validation and timeline partitioning |
-| `levels.py` | BS.1770 loudness and bounded gain |
-| `pipeline.py` | fragment extraction, speaker rendering, levelling, assembly and mastering |
-| `vst.py` | built-in profiles, chain loading and VST rendering |
-| `audit.py` | `inspect`, `probe`, `inventory`, `attempts` and evaluation windows |
-| `locations.py` | plugin and adapter folders from environment variables |
+| Module         | Responsibility                                                            |
+| -------------- | ------------------------------------------------------------------------- |
+| `cli.py`       | the Fire commands, argument checks and the `run` pipeline                 |
+| `media.py`     | FFmpeg decoding, loudness measurement, encoding and atomic publication    |
+| `models.py`    | diarization, DeepFilterNet and scoring through local adapters             |
+| `turns.py`     | turn validation and timeline partitioning                                 |
+| `levels.py`    | BS.1770 loudness and bounded gain                                         |
+| `pipeline.py`  | fragment extraction, speaker rendering, levelling, assembly and mastering |
+| `vst.py`       | built-in profiles, chain loading and VST rendering                        |
+| `audit.py`     | `inspect`, `probe`, `inventory`, `attempts` and evaluation windows        |
+| `locations.py` | plugin and adapter folders from environment variables                     |
 
 Plugin rendering runs in child processes started as
 `python -m vexy_speakup _render` and `python -m vexy_speakup _master`. These

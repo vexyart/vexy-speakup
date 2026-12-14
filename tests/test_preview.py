@@ -1,7 +1,6 @@
 # this_file: tests/test_preview.py
 """Listening choices must render real clips and survive scheduling."""
 
-
 import numpy as np
 import pytest
 import soundfile as sf
@@ -74,7 +73,10 @@ def test_preview_when_chains_given_then_only_those_auditioned(tmp_path, monkeypa
     sf.write(folder / "voice.wav", np.sin(np.arange(48000) * 0.1) * 0.1, 48000)
     bypass_config(tmp_path, monkeypatch, ["a", "b", "c"])
     manifest = prepare_preview(
-        str(folder), session_dir=str(tmp_path / "p"), duration=0.5, workers=2,
+        str(folder),
+        session_dir=str(tmp_path / "p"),
+        duration=0.5,
+        workers=2,
         chains=["a", "c"],
     )
     assert {v["chain"] for v in manifest["groups"][0]["variants"]} == {"a", "c"}
@@ -93,27 +95,45 @@ def test_schedule_when_speakers_without_master_then_speech_only_and_overlap(
     )
     bypass_config(tmp_path, monkeypatch, ["a", "b"])
     manifest = prepare_preview(
-        str(folder), session_dir=str(tmp_path / "p"), duration=0.5, workers=2,
-        speaker_mode=True, diarization_dir=str(turns),
+        str(folder),
+        session_dir=str(tmp_path / "p"),
+        duration=0.5,
+        workers=2,
+        speaker_mode=True,
+        diarization_dir=str(turns),
     )
-    assert all(v["config"]["master"] == [] for g in manifest["groups"] for v in g["variants"])
-    choices = {g["id"]: {"chain": "a" if g["speaker"] == "A" else "b", "brightness": 3}
-               for g in manifest["groups"]}
-    job = read_job(schedule_choices(manifest, {}, choices, job_path=str(tmp_path / "j.json")))
+    assert all(
+        v["config"]["master"] == [] for g in manifest["groups"] for v in g["variants"]
+    )
+    choices = {
+        g["id"]: {"chain": "a" if g["speaker"] == "A" else "b", "brightness": 3}
+        for g in manifest["groups"]
+    }
+    job = read_job(
+        schedule_choices(manifest, {}, choices, job_path=str(tmp_path / "j.json"))
+    )
     variant = job.variants[0]
     chains = variant.file_speakers[str((folder / "talk.wav").resolve())]
     assert variant.config["master"] == [], "No master unless one is chosen"
     assert chains["_overlap"] == chains["A"], "Overlap follows the dominant speaker"
     with pytest.raises(ValueError, match="Unknown master"):
-        schedule_choices(manifest, {}, choices, job_path=str(tmp_path / "k.json"),
-                         master_name="absent")
+        schedule_choices(
+            manifest,
+            {},
+            choices,
+            job_path=str(tmp_path / "k.json"),
+            master_name="absent",
+        )
 
 
 def test_dominant_when_tied_or_unlisted_then_stable_choice():
     from vexy_speakup.listening import dominant
 
-    rows = [{"start": 0, "end": 1, "speaker": "B"}, {"start": 1, "end": 2, "speaker": "A"},
-            {"start": 2, "end": 9, "speaker": "C"}]
+    rows = [
+        {"start": 0, "end": 1, "speaker": "B"},
+        {"start": 1, "end": 2, "speaker": "A"},
+        {"start": 2, "end": 9, "speaker": "C"},
+    ]
     assert dominant(rows, {"A": [], "B": []}) == "A"
     assert dominant({"turns": rows}, {"B": [], "C": []}) == "C"
 

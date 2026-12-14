@@ -2,6 +2,7 @@
 name: vexy-speakup
 description: Restore, level and master speech in local meeting recordings with installed VST3 plugins, keeping the video timeline.
 ---
+
 <!-- this_file: skills/vexy-speakup/SKILL.md -->
 
 # vexy-speakup

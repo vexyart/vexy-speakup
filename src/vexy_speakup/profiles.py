@@ -10,7 +10,14 @@ from .settings import candidate_chain, read_settings
 
 # Built-in profiles offered for listening, in display order (bypass is not a chain).
 BUILTIN = (
-    "podcast", "podcast-bright", "dx35", "dx35-bright", "dx65", "rx6", "rx6-dx35", "clear"
+    "podcast",
+    "podcast-bright",
+    "dx35",
+    "dx35-bright",
+    "dx65",
+    "rx6",
+    "rx6-dx35",
+    "clear",
 )
 
 
@@ -30,7 +37,11 @@ def chain_options() -> list[dict]:
         config = profile(name)
         plugins = [
             Path(spec["path"]).expanduser()
-            for chain in (config["speech"], config["master"], *config["speakers"].values())
+            for chain in (
+                config["speech"],
+                config["master"],
+                *config["speakers"].values(),
+            )
             for spec in chain
             if not spec["path"].startswith("builtin:")
         ]
@@ -40,7 +51,8 @@ def chain_options() -> list[dict]:
                 "name": name,
                 "available": not missing,
                 "missing": missing,
-                "open_source": bool(plugins) and all(p.name in bundled for p in plugins),
+                "open_source": bool(plugins)
+                and all(p.name in bundled for p in plugins),
                 "suggested": (name in settings["candidates"] or name in SUGGESTED)
                 and not missing,
                 "automatic": name in automatic,

@@ -1,4 +1,5 @@
 <!-- this_file: src_docs/md/listening.md -->
+
 # Listen and choose in your browser
 
 ```bash
@@ -16,7 +17,8 @@ Closing a browser tab leaves the server and active job running.
 
 1. Choose an audio/video folder using **Browse** or enter its path. Set your
    VST3 folder in **Settings**.
-2. Tick the **Chains to compare**. The list holds your configured candidates and
+
+1. Tick the **Chains to compare**. The list holds your configured candidates and
    the built-in profiles. A chain is greyed out when a plugin it needs is neither
    in your VST3 folder nor one of the bundled free plugins (hover for the missing
    names); "open source" marks chains made only of bundled free plugins. The
@@ -33,17 +35,21 @@ Closing a browser tab leaves the server and active job running.
    e.g. `auto-clean` = RX Voice De-noise, DeRoom Pro, dxRevive Pro, Ozone
    Maximizer. Settings are conservative starting points verified on the
    installed versions; the listening step is where you judge them.
-3. Choose **Prepare listening clips**. The app decodes each recording once and
+
+1. Choose **Prepare listening clips**. The app decodes each recording once and
    chooses an energy-rich excerpt. This is a sampling heuristic, so review
    difficult sections of the full outputs too.
-4. Compare the level-matched original and three tone variants for each chain:
+
+1. Compare the level-matched original and three tone variants for each chain:
    preset, +3 dB brightness, and −3 dB brightness. Playback pauses other clips.
    Failed plugins display errors on their clips; other chains still render.
-5. Select the tone for every chain you want to keep, or **Skip this chain**.
+
+1. Select the tone for every chain you want to keep, or **Skip this chain**.
    Global choices apply to every recording in the folder. Select an optional
    output folder, then **Save batch job**. Saving verifies the preview and
    source hashes and snapshots the selected recipes.
-6. Choose **Run / resume job**. Each selected chain produces its own suffix.
+
+1. Choose **Run / resume job**. Each selected chain produces its own suffix.
    **Stop processing** cancels native workers; completed outputs are retained.
    Resume verifies outputs and reports before skipping them. **Replace existing
    outputs** permits replacement when retrying a failed or changed output.

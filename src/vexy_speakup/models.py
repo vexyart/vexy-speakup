@@ -36,12 +36,19 @@ def diarize(
     if supplied:
         raw = json.loads(Path(supplied).expanduser().read_text())
     elif backend == "none":
-        raw = [{"start": 0, "end": duration, "speaker": "speech"}] if duration > 0 else []
+        raw = (
+            [{"start": 0, "end": duration, "speaker": "speech"}] if duration > 0 else []
+        )
     elif backend in {"mlx", "sortformer"}:
         destination = work / "diarization-native.json"
         command(
-            [*worker(), "diarize", f"--audio={audio}", f"--output={destination}",
-             f"--backend={backend}"],
+            [
+                *worker(),
+                "diarize",
+                f"--audio={audio}",
+                f"--output={destination}",
+                f"--backend={backend}",
+            ],
             timeout,
             work / "diarization.log",
         )
@@ -61,8 +68,13 @@ def score(
     """Score with cached ONNX MOS models; failures are recorded, never invented."""
     destination = work / "scores.json"
     command(
-        [*worker(python), "score", f"--audio={audio}", f"--output={destination}",
-         f"--metrics={metrics}"],
+        [
+            *worker(python),
+            "score",
+            f"--audio={audio}",
+            f"--output={destination}",
+            f"--metrics={metrics}",
+        ],
         900,
         work / "metrics.log",
     )
@@ -73,9 +85,16 @@ def deepfilter(source: Path, output: Path, work: Path, timeout: int) -> None:
     """DeepFilterNet3 (MLX) on a mono downmix; same weights as the former CoreML pass."""
     receipt = work / "deepfilter-receipt.json"
     command(
-        [*worker(), "deepfilter", f"--source={source}", f"--output={output}",
-         f"--receipt_path={receipt}"],
+        [
+            *worker(),
+            "deepfilter",
+            f"--source={source}",
+            f"--output={output}",
+            f"--receipt_path={receipt}",
+        ],
         timeout,
         work / "deepfilter.log",
     )
-    write_json(receipt, {**json.loads(receipt.read_text()), "output_sha256": sha(output)})
+    write_json(
+        receipt, {**json.loads(receipt.read_text()), "output_sha256": sha(output)}
+    )

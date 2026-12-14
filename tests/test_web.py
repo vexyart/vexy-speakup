@@ -48,7 +48,10 @@ def test_browser_when_listening_then_save_run_resume_and_serve_ranges(
         assert all(row["download"] for row in plugins if row["source"] == "download")
         assert "Noise Repellent.vst3" in bundles, "Bundled free plugins always detected"
         chains = {row["name"]: row for row in client.get("/api/chains").json()}
-        assert chains["auto-free-denoise"]["open_source"] and chains["podcast"]["available"]
+        assert (
+            chains["auto-free-denoise"]["open_source"]
+            and chains["podcast"]["available"]
+        )
         assert client.get("/api/folders", params={"path": str(tmp_path)}).json()[
             "folders"
         ] == ["input"]

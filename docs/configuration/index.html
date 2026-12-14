@@ -1094,32 +1094,32 @@ or the <code>speaker</code> values in your <code>--diarization_json</code> file.
 the shared <code>speech</code> chain, because they belong to no single speaker.</p>
 <h2 id="write-a-chain-for-your-plugins">Write a chain for your plugins<a aria-label="Permanent link" class="headerlink" href="#write-a-chain-for-your-plugins" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>List the installed bundles:</p>
+<li>List the installed bundles:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vexy-speakup<span class="w"> </span>inventory<span class="w"> </span>--output_path<span class="o">=</span>inventory.json
 </code></pre></div>
-</li>
-<li>
-<p>Print the controls of the plugin you want to use:</p>
+<ol>
+<li>Print the controls of the plugin you want to use:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vexy-speakup<span class="w"> </span>inspect<span class="w"> </span><span class="s2">"/Library/Audio/Plug-Ins/VST3/RX 12 Mouth De-click.vst3"</span>
 </code></pre></div>
 <p>The <code>parameters</code> object shows each control's current value, and <code>ranges</code>
-shows its range.</p>
-</li>
+   shows its range.</p>
+<ol>
 <li>
 <p>Copy <code>examples/custom-chain.example.json</code> to <code>custom-chain.json</code> and edit the
    paths and parameter names to match the <code>inspect</code> output.</p>
 </li>
 <li>
 <p>Test the chain on an audio excerpt:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vexy-speakup<span class="w"> </span>run<span class="w"> </span>meeting.m4a<span class="w"> </span>--config_path<span class="o">=</span>custom-chain.json<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--start<span class="o">=</span><span class="m">120</span><span class="w"> </span>--duration<span class="o">=</span><span class="m">45</span>
 </code></pre></div>
-</li>
-<li>
-<p>Open the run folder and check <code>speakers/&lt;ID&gt;/vst-receipt.json</code>. It records the
-   parameter values each plugin actually used.</p>
-</li>
+<ol>
+<li>Open the run folder and check <code>speakers/&lt;ID&gt;/vst-receipt.json</code>. It records the
+   parameter values each plugin actually used.</li>
 </ol>
 
 

@@ -924,14 +924,14 @@ one that sounds best.</p>
 </ul>
 <h2 id="compare-profiles-on-an-excerpt">Compare profiles on an excerpt<a aria-label="Permanent link" class="headerlink" href="#compare-profiles-on-an-excerpt" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run <code>attempts</code> on the recording:</p>
+<li>Run <code>attempts</code> on the recording:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vexy-speakup<span class="w"> </span>attempts<span class="w"> </span>meeting.mp4
 </code></pre></div>
 <p>By default this takes 45 seconds starting at 120 seconds, diarizes that
-excerpt once, and processes it with the <code>dx35</code>, <code>dx65</code> and <code>rx6-dx35</code>
-profiles. Everything goes into <code>meeting_attempts/</code> beside the input.</p>
-</li>
+   excerpt once, and processes it with the <code>dx35</code>, <code>dx65</code> and <code>rx6-dx35</code>
+   profiles. Everything goes into <code>meeting_attempts/</code> beside the input.</p>
+<ol>
 <li>
 <p>Listen to <code>meeting_attempts/dx35.wav</code>, <code>meeting_attempts/dx65.wav</code> and
    <code>meeting_attempts/rx6-dx35.wav</code>.</p>
@@ -946,26 +946,24 @@ profiles. Everything goes into <code>meeting_attempts/</code> beside the input.<
 better across the whole meeting, so let your ears decide.</p>
 <h2 id="process-the-full-recording">Process the full recording<a aria-label="Permanent link" class="headerlink" href="#process-the-full-recording" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run the profile you chose on the whole file:</p>
+<li>Run the profile you chose on the whole file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vexy-speakup<span class="w"> </span>run<span class="w"> </span>meeting.mp4<span class="w"> </span>--profile_name<span class="o">=</span>dx65<span class="w"> </span>--verbose
 </code></pre></div>
 <p><code>--verbose</code> prints each stage as it starts. The first line names the run
-folder:</p>
+   folder:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Work: /path/to/meeting/run-20260101-101500-123456
 </code></pre></div>
-</li>
-<li>
-<p>Wait for the final line:</p>
+<ol>
+<li>Wait for the final line:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Output: /path/to/meeting_improved.mp4
 </code></pre></div>
 <p><code>meeting_improved.mp4</code> contains the original video packets and the improved
-audio track.</p>
-</li>
-<li>
-<p>To read what was done, open <code>report.json</code> in the run folder. See
-   <a href="../outputs/">Run folders and reports</a>.</p>
-</li>
+   audio track.</p>
+<ol>
+<li>To read what was done, open <code>report.json</code> in the run folder. See
+   <a href="../outputs/">Run folders and reports</a>.</li>
 </ol>
 <p>If you run the same command again, it stops because <code>meeting_improved.mp4</code>
 already exists. Add <code>--force</code> to replace it. Each run creates a new run folder,
@@ -974,25 +972,23 @@ so the earlier run stays available.</p>
 <p>Without the <code>models</code> extra, give the tool your own speaker turns and turn off
 scoring.</p>
 <ol>
-<li>
-<p>Write <code>turns.json</code> with one entry per turn. Times are in seconds from the start
-   of the recording; speaker IDs may contain letters, digits, <code>_</code> and <code>-</code>:</p>
+<li>Write <code>turns.json</code> with one entry per turn. Times are in seconds from the start
+   of the recording; speaker IDs may contain letters, digits, <code>_</code> and <code>-</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">[</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p">{</span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.4</span><span class="p">,</span><span class="w"> </span><span class="nt">"speaker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"anna"</span><span class="p">},</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="p">{</span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.4</span><span class="p">,</span><span class="w"> </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"speaker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ben"</span><span class="p">},</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="p">{</span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">28.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="mf">41.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"speaker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"anna"</span><span class="p">}</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">]</span>
 </code></pre></div>
-</li>
-<li>
-<p>Run the tool with these turns:</p>
+<ol>
+<li>Run the tool with these turns:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>vexy-speakup<span class="w"> </span>run<span class="w"> </span>meeting.m4a<span class="w"> </span>--diarization_json<span class="o">=</span>turns.json<span class="w"> </span>--evaluate<span class="o">=</span>False
 </code></pre></div>
 <p>The result is <code>meeting_improved.m4a</code>. Between 28.5 and 30.0 seconds both
-speakers talk at once, so that interval is processed once as a mixed
-fragment rather than twice.</p>
-</li>
-</ol>
+   speakers talk at once, so that interval is processed once as a mixed
+   fragment rather than twice.</p>
 <h2 id="preview-an-audio-file">Preview an audio file<a aria-label="Permanent link" class="headerlink" href="#preview-an-audio-file" title="Permanent link">&para;</a></h2>
 <p>For an audio input, <code>--start</code> and <code>--duration</code> process only an excerpt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vexy-speakup<span class="w"> </span>run<span class="w"> </span>meeting.m4a<span class="w"> </span>--start<span class="o">=</span><span class="m">120</span><span class="w"> </span>--duration<span class="o">=</span><span class="m">45</span>

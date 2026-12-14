@@ -1021,8 +1021,7 @@ service is used and no external adapter folder is needed.</p>
 <code>sentencepiece</code> and <code>speechonnxmetrics[audio]==0.0.2a3</code>. If it is missing, the
 feature stops with <code>ModuleNotFoundError</code> naming this command; evaluation records
 the error per window instead of failing the run.</p>
-<p>Each model step runs as a child process, <code>python -m vexy_speakup.model_worker
-diarize|score|deepfilter</code>, so cancellation and <code>--timeout</code> still kill it. Its log
+<p>Each model step runs as a child process, <code>python -m vexy_speakup.model_worker diarize|score|deepfilter</code>, so cancellation and <code>--timeout</code> still kill it. Its log
 is written to the run folder: <code>diarization.log</code>, <code>metrics.log</code> or
 <code>deepfilter.log</code>.</p>
 <h2 id="weights">Weights<a aria-label="Permanent link" class="headerlink" href="#weights" title="Permanent link">&para;</a></h2>
